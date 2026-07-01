@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ATV — Daily Realisasi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F4EFE6;color:#15120F;min-height:100vh;font-size:14px}
+:root{--blk:#15120F;--org:#D07048;--crm:#F4EFE6;--gld:#C9A876;--blk2:#2a2520;--ol:#f5e6dd;--om:#e8b89a;--gl:#f5efd9;--R:12px;--SH:0 2px 8px rgba(21,18,15,.10)}
+.screen{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;background:var(--blk);position:relative}
+.logo-mark{width:42px;height:42px;border-radius:11px;background:var(--org);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff}
+.logo-row{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.logo-txt{color:var(--crm);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;opacity:.6}
+.s-title{color:var(--crm);font-size:22px;font-weight:700;text-align:center;margin-bottom:4px}
+.s-sub{color:var(--gld);font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.7;margin-bottom:32px}
+.back-btn{position:absolute;top:20px;left:20px;background:none;border:none;color:var(--crm);opacity:.5;font-size:22px;cursor:pointer;padding:6px}
+.role-cards{display:flex;gap:12px;width:100%;max-width:340px}
+.role-card{flex:1;background:var(--blk2);border:1px solid rgba(201,168,118,.2);border-radius:16px;padding:1.4rem 1rem;cursor:pointer;text-align:center;transition:all .15s}
+.role-card:hover{border-color:var(--org)}.role-card.gold:hover{border-color:var(--gld)}
+.role-card h2{color:var(--crm);font-size:14px;font-weight:700;margin-top:8px}
+.rc-icon{font-size:26px}
+.pic-cards{display:flex;flex-direction:column;gap:9px;width:100%;max-width:320px;margin-top:12px}
+.pic-card{background:var(--blk2);border:1px solid rgba(201,168,118,.18);border-radius:13px;padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .15s}
+.pic-card:hover{border-color:var(--org)}
+.pc-name{color:var(--crm);font-size:14px;font-weight:700}
+.pc-desc{color:rgba(244,239,230,.35);font-size:11px;margin-top:1px}
+.pwd-box{background:var(--blk2);border:1px solid rgba(201,168,118,.22);border-radius:14px;padding:1.4rem;width:100%;max-width:300px;display:flex;flex-direction:column;gap:11px;margin-top:12px}
+.pwd-input{width:100%;padding:11px 14px;border-radius:9px;border:1px solid rgba(201,168,118,.22);background:#15120F;color:var(--crm);font-size:15px;outline:none;letter-spacing:2px;text-align:center}
+.pwd-input:focus{border-color:var(--org)}
+.pwd-input::placeholder{letter-spacing:0;color:#555;font-size:13px}
+.pwd-btn{width:100%;padding:12px;border-radius:9px;border:none;background:var(--org);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.pwd-err{color:#e07070;font-size:12px;text-align:center;min-height:14px}
+.hdr{background:var(--blk);padding:.8rem 1rem;display:flex;align-items:center;gap:9px;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(201,168,118,.13)}
+.hdr-back{background:none;border:none;color:var(--crm);font-size:20px;cursor:pointer;padding:3px 8px;opacity:.7}
+.hdr-title{font-size:13px;font-weight:700;flex:1;color:var(--crm);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap}
+.b-admin{background:rgba(201,168,118,.18);color:var(--gld);border:1px solid rgba(201,168,118,.28)}
+.b-pa{background:var(--ol);color:var(--org);border:1px solid var(--om)}
+.b-passt{background:#fff3e0;color:#b34d00;border:1px solid #f5b88a}
+.b-cr{background:var(--gl);color:#7a5c00;border:1px solid var(--gld)}
+.b-pr{background:#ede8f0;color:#4a2d6b;border:1px solid #c5b8d4}
+.b-all{background:rgba(201,168,118,.18);color:var(--gld);border:1px solid rgba(201,168,118,.28)}
+.hdr-btn{width:30px;height:30px;border-radius:7px;border:1px solid rgba(201,168,118,.18);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--crm);flex-shrink:0}
+.sync-bar{background:var(--blk);padding:.3rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,168,118,.09)}
+.sync-info{font-size:10px;color:rgba(244,239,230,.35);display:flex;align-items:center;gap:5px}
+.dot{width:5px;height:5px;border-radius:50%;background:#4caf50;flex-shrink:0}
+.dot.s{background:var(--org);animation:pulse 1.2s infinite}.dot.e{background:#e07070;animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.sync-btn{font-size:10px;padding:2px 9px;border-radius:20px;border:1px solid rgba(201,168,118,.18);background:transparent;color:rgba(244,239,230,.4);cursor:pointer}
+.nav{background:var(--blk);border-bottom:1px solid rgba(201,168,118,.1);padding:.5rem 1rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.tabs{display:inline-flex;gap:5px}
+.tab{padding:5px 13px;font-size:11px;border-radius:20px;border:1px solid rgba(201,168,118,.18);background:transparent;cursor:pointer;color:rgba(244,239,230,.45);font-weight:600;white-space:nowrap;transition:all .12s}
+.tab.aw{background:var(--gld);border-color:var(--gld);color:var(--blk)}
+.stats{background:var(--blk);padding:.8rem 1rem .3rem}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:8px}
+.stat-card{background:var(--blk2);border:1px solid rgba(201,168,118,.13);border-radius:var(--R);padding:10px 12px}
+.stat-n{font-size:20px;font-weight:800;color:var(--org)}
+.stat-n.g{color:var(--gld)}
+.stat-l{font-size:10px;color:rgba(244,239,230,.45);margin-top:1px}
+.prog-wrap{background:var(--blk2);border:1px solid rgba(201,168,118,.13);border-radius:var(--R);padding:10px 12px;margin-bottom:8px}
+.prog-lbl{display:flex;justify-content:space-between;font-size:10px;color:rgba(244,239,230,.4);margin-bottom:5px}
+.prog{height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--org);border-radius:3px;transition:width .4s}
+.filter{display:flex;gap:5px;padding:.5rem 1rem;overflow-x:auto;scrollbar-width:none;background:var(--crm);border-bottom:1px solid rgba(21,18,15,.07)}
+.filter::-webkit-scrollbar{display:none}
+.fb{padding:4px 12px;font-size:11px;border-radius:20px;border:1px solid rgba(21,18,15,.13);background:transparent;cursor:pointer;color:rgba(21,18,15,.45);white-space:nowrap;font-weight:600}
+.fb.fa{background:var(--blk);border-color:var(--blk);color:var(--crm)}
+.fb.fpa{background:var(--ol);border-color:var(--om);color:var(--org)}
+.fb.fcr{background:var(--gl);border-color:var(--gld);color:#7a5c00}
+.fb.fpr{background:#ede8f0;border-color:#c5b8d4;color:#4a2d6b}
+.content{padding:.7rem 1rem 5rem;background:var(--crm)}
+.day-block{margin-bottom:13px}
+.day-lbl{font-size:10px;font-weight:700;color:rgba(21,18,15,.38);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag-today{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;background:#fff3e0;color:var(--org);border:1px solid var(--om)}
+.tag-ro{font-size:9px;padding:2px 7px;border-radius:20px;background:#f0f0f0;color:#888;border:1px solid #ddd}
+.tag-libur{font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;background:#fcebeb;color:#a32d2d;border:1px solid #f7c1c1}
+.task-list{border-radius:var(--R);border:1px solid rgba(21,18,15,.09);overflow:hidden;background:#fff;box-shadow:var(--SH)}
+.task-row{display:flex;flex-direction:column;padding:10px 11px;border-bottom:1px solid rgba(21,18,15,.05)}
+.task-row:last-child{border:none}
+.task-top{display:flex;align-items:flex-start;gap:9px}
+.chkbox{width:19px;height:19px;border-radius:5px;border:1.5px solid rgba(21,18,15,.18);background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;cursor:pointer;transition:all .13s}
+.chkbox.on{background:var(--org);border-color:var(--org)}
+.chkbox.on::after{content:'✓';color:#fff;font-size:11px;font-weight:800}
+.chkbox.ro{cursor:default}
+.task-body{flex:1;min-width:0}
+.task-time{font-size:10px;color:rgba(21,18,15,.35);font-family:monospace;margin-bottom:2px;font-weight:600}
+.task-plan{font-size:13px;color:var(--blk);line-height:1.4}
+.task-right{display:flex;align-items:flex-start;gap:4px;flex-shrink:0}
+.pb{font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.pb-pa{background:var(--ol);color:var(--org);border:1px solid var(--om)}
+.pb-cr{background:var(--gl);color:#7a5c00;border:1px solid var(--gld)}
+.pb-pr{background:#ede8f0;color:#4a2d6b;border:1px solid #c5b8d4}
+.act-btn{width:22px;height:22px;border-radius:5px;border:1px solid rgba(21,18,15,.09);background:#f8f7f4;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center}
+.act-del{color:#c0392b}
+/* Realisasi field */
+.real-wrap{margin-top:6px;padding-left:28px}
+.real-input{width:100%;padding:5px 9px;border-radius:7px;border:1px solid rgba(21,18,15,.12);font-size:11px;color:rgba(21,18,15,.7);background:#fafaf8;outline:none;font-family:inherit;resize:none;min-height:28px}
+.real-input:focus{border-color:var(--org);background:#fff}
+.real-input[readonly]{background:#f4f3ef;color:rgba(21,18,15,.4);cursor:default}
+.real-label{font-size:9px;color:rgba(21,18,15,.3);margin-bottom:2px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+/* unchecked highlight */
+.task-row.unchecked .task-plan{color:rgba(21,18,15,.55)}
+.empty{padding:16px;text-align:center}
+.empty p{font-size:12px;color:rgba(21,18,15,.28);font-style:italic;margin-bottom:8px}
+.add-inline{padding:5px 14px;border-radius:20px;border:1px dashed rgba(21,18,15,.18);background:transparent;cursor:pointer;font-size:11px;color:rgba(21,18,15,.35);font-weight:500}
+.add-inline:hover{border-color:var(--org);color:var(--org)}
+.add-more-row{padding:7px 11px;border-top:1px dashed rgba(21,18,15,.06)}
+.fab{position:fixed;bottom:20px;right:16px;width:48px;height:48px;border-radius:50%;background:var(--org);color:#fff;border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(208,112,72,.38);display:none;align-items:center;justify-content:center;z-index:40}
+.mbg{position:fixed;inset:0;background:rgba(21,18,15,.52);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal{background:#fff;border-radius:18px 18px 0 0;padding:1.2rem 1rem 2rem;width:100%;max-width:500px;max-height:92vh;overflow-y:auto}
+.modal-title{font-size:15px;font-weight:700;margin-bottom:13px;color:var(--blk)}
+.fg{margin-bottom:10px}
+.fl{font-size:10px;color:rgba(21,18,15,.45);margin-bottom:4px;display:block;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.fi,.fs,.fta{width:100%;padding:9px 11px;border-radius:8px;border:1px solid rgba(21,18,15,.13);font-size:13px;color:var(--blk);background:#f8f7f4;outline:none;font-family:inherit}
+.fi:focus,.fs:focus,.fta:focus{border-color:var(--org);background:#fff}
+.fta{resize:vertical;min-height:60px}
+.m-acts{display:flex;gap:7px;margin-top:13px}
+.btn-c{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(21,18,15,.13);background:#f4f3ef;font-size:13px;cursor:pointer;color:rgba(21,18,15,.55);font-weight:600}
+.btn-s{flex:2;padding:10px;border-radius:8px;border:none;background:var(--org);font-size:13px;cursor:pointer;color:#fff;font-weight:700}
+@media(min-width:600px){.stat-grid{grid-template-columns:repeat(4,1fr)}.mbg{align-items:center}.modal{border-radius:14px;margin:1rem;max-height:88vh}}
+</style>
+</head>
+<body>
+
+<!-- ROLE -->
+<div id="sRole" class="screen" style="display:flex">
+  <div class="logo-row"><div class="logo-mark">ATV</div><div class="logo-txt">Creative Asia</div></div>
+  <div class="s-title">Daily Realisasi</div>
+  <div class="s-sub">Timeframe Internal · 2026</div>
+  <div class="role-cards">
+    <div class="role-card" onclick="showPic()"><div class="rc-icon">👥</div><h2>Tim</h2></div>
+    <div class="role-card gold" onclick="showPwd()"><div class="rc-icon">🛡️</div><h2>Admin</h2></div>
+  </div>
+</div>
+
+<!-- PIC -->
+<div id="sPic" class="screen">
+  <button class="back-btn" onclick="sw('sRole')">←</button>
+  <div class="logo-row"><div class="logo-mark">ATV</div></div>
+  <div class="s-title">Pilih PIC</div>
+  <div class="s-sub">Login sebagai anggota tim</div>
+      <div class="pic-cards">
+    <div class="pic-card" onclick="enter('tim','PAK AGUNG','PAK AGUNG')"><span style="font-size:22px">💼</span><div><div class="pc-name">PAK AGUNG</div><div class="pc-desc">Business & Client Relations</div></div></div>
+    <div class="pic-card" onclick="enter('tim','CREATIVE','CREATIVE')"><span style="font-size:22px">🎨</span><div><div class="pc-name">CREATIVE</div><div class="pc-desc">Konten, Brief & Desain</div></div></div>
+    <div class="pic-card" onclick="enter('tim','PRODUKSI','PRODUKSI')"><span style="font-size:22px">🎬</span><div><div class="pc-name">PRODUKSI</div><div class="pc-desc">Editing & QC Video</div></div></div>
+  </div>
+</div>
+
+<!-- PWD -->
+<div id="sPwd" class="screen">
+  <button class="back-btn" onclick="sw('sRole')">←</button>
+  <div class="logo-row"><div class="logo-mark">ATV</div></div>
+  <div class="s-title">Akses Admin</div>
+  <div class="s-sub">ATV Creative Asia</div>
+  <div class="pwd-box">
+    <input class="pwd-input" type="password" id="pwdIn" placeholder="Password admin" onkeydown="if(event.key==='Enter')loginAdmin()">
+    <button class="pwd-btn" onclick="loginAdmin()">Masuk</button>
+    <div class="pwd-err" id="pwdErr"></div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+  <div class="hdr">
+    <button class="hdr-back" onclick="logout()">←</button>
+    <div class="hdr-title">ATV · Daily Realisasi</div>
+    <span id="badge" class="badge"></span>
+    <button class="hdr-btn" id="btnCfg" onclick="openCfg()" style="display:none">⚙️</button>
+  </div>
+  <div class="sync-bar">
+    <div class="sync-info"><span class="dot" id="syncDot"></span><span id="syncTxt">Memuat...</span></div>
+    <button class="sync-btn" onclick="doSync()">↻ Sync</button>
+  </div>
+  <div class="nav" id="navWrap"></div>
+  <div id="statsWrap" style="display:none">
+    <div class="stats">
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="prog-wrap"><div class="prog-lbl"><span>Progress Minggu Ini</span><span id="progPct">0%</span></div><div class="prog"><div class="prog-fill" id="progFill" style="width:0"></div></div></div>
+    </div>
+  </div>
+  <div class="filter" id="filterBar"></div>
+  <div class="content" id="content"></div>
+  <button class="fab" id="fab" onclick="openAdd(null)">＋</button>
+</div>
+
+<!-- TASK MODAL -->
+<div class="mbg" id="mTask" onclick="bgClose(event,'mTask')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="mTitle">Tambah Plan</div>
+    <div class="fg"><label class="fl">Tanggal</label><input class="fi" type="date" id="fDate"></div>
+    <div class="fg"><label class="fl">Jam (contoh: 09:00 - 10:00)</label><input class="fi" id="fWaktu" placeholder="09:00 - 10:00"></div>
+    <div class="fg"><label class="fl">Plan / Kegiatan</label><textarea class="fta" id="fPlan" placeholder="Deskripsi kegiatan..."></textarea></div>
+    <div class="fg" id="fPicWrap"><label class="fl">PIC</label>
+      <select class="fs" id="fPic"><option>PAK AGUNG</option><option>CREATIVE</option><option>PRODUKSI</option></select>
+    </div>
+    <div class="m-acts">
+      <button class="btn-c" onclick="closeM('mTask')">Batal</button>
+      <button class="btn-s" onclick="saveTask()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- CFG MODAL -->
+<div class="mbg" id="mCfg" onclick="bgClose(event,'mCfg')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title">⚙️ Pengaturan</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <button class="btn-c" onclick="openPwdChange()">🔑 Ubah Password</button>
+      <button class="btn-c" style="color:#c0392b" onclick="nukeWeek()">🗑 Hapus Data Minggu Ini</button>
+      <button class="btn-s" onclick="closeM('mCfg')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- PWD CHANGE -->
+<div class="mbg" id="mPwd" onclick="bgClose(event,'mPwd')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title">Ubah Password</div>
+    <div class="fg"><label class="fl">Password Baru</label><input class="fi" type="password" id="np1"></div>
+    <div class="fg"><label class="fl">Konfirmasi</label><input class="fi" type="password" id="np2"></div>
+    <div class="pwd-err" id="npErr"></div>
+    <div class="m-acts"><button class="btn-c" onclick="closeM('mPwd')">Batal</button><button class="btn-s" onclick="savePwd()">Simpan</button></div>
+  </div>
+</div>
+
+<script>
+// ─── CONSTANTS ─────────────────────────────────────────────
+const BLN=['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const HRI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const PO=['PAK AGUNG','CREATIVE','PRODUKSI'];
+const LK='atv_v5', PK='atv_pwd_v2';
+const HIST='2026-06-27'; // before this = histori
+
+// ─── FULL SEED DATA ────────────────────────────────────────
+const SEED={
+// ── W4 MEI ──
+'2026-05-25':[
+  {id:1,w:'09:00-10:00',p:'Buat to do list hari ini, prepare',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-12:00',p:'Meeting Team (Menyamakan Persepsi)',pic:'PAK AGUNG',chk:false,real:''},
+  {id:3,w:'09:00-11:00',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:false,real:''},
+  {id:4,w:'10:00-10:02',p:'Delegasi Kak Fenny Buat 2 Cover Reels Joce',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'10:05-10:30',p:'Buat keterangan brief & delegasi Request Ibu Maya (Folder dokumentasi Hotel)',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'11:00-12:00',p:'Meeting Team (Menyamakan Persepsi)',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'13:00-14:00',p:'Meeting Client Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'13:00-14:00',p:'Update Timeframe & Timeline',pic:'PRODUKSI',chk:false,real:''},
+  {id:10,w:'14:00-15:00',p:'Delegasi Cek Stock Materi Maheswara hardsell Pameran (Danang) sisa 4 video baru',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'14:00-16:30',p:'Editing 4 Content Tale Studio',pic:'PRODUKSI',chk:false,real:''},
+  {id:12,w:'14:00-16:00',p:'Meeting Client Josei',pic:'PAK AGUNG',chk:false,real:''},
+  {id:13,w:'15:00-16:45',p:'Buat Brief Desain Story Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'16:05-16:20',p:'Buat brief desain Azkafun 4',pic:'CREATIVE',chk:false,real:''},
+  {id:15,w:'16:30-17:00',p:'Break ashar',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'16:30-16:45',p:'QC Content Ads Tale Studio',pic:'PRODUKSI',chk:false,real:''},
+  {id:17,w:'16:45-17:00',p:'Revisi Content Tale Studio',pic:'PRODUKSI',chk:false,real:''},
+  {id:18,w:'17:00-17:15',p:'QC video Tale Studio',pic:'CREATIVE',chk:false,real:''},
+  {id:19,w:'17:00-18:00',p:'Editing 3 Content Video Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:20,w:'17:16-17:30',p:'QC video Maheswara untuk propose posting hari ini',pic:'CREATIVE',chk:false,real:''},
+  {id:21,w:'17:30-18:00',p:'Buat script VO Bu Maya promosi Bride Story JCC 12–14 Juni',pic:'CREATIVE',chk:false,real:''},
+  {id:22,w:'18:00-18:15',p:'Delegasi revisi insert gambar maheswara & posting Talestudio',pic:'CREATIVE',chk:false,real:''},
+  {id:23,w:'18:15-18:20',p:'Propose video maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:24,w:'23:00-23:10',p:'Posting carousel di TikTok & IG',pic:'CREATIVE',chk:false,real:''},
+],
+'2026-05-26':[
+  {id:1,w:'09:00-09:30',p:'Follow up produk baru Azkafun, daily update saku, follow up acc video content Maheswara & VO',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-11:00',p:'Meeting Client Josei',pic:'PAK AGUNG',chk:false,real:''},
+  {id:3,w:'09:00-09:10',p:'Update To do list editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'09:10-10:00',p:'Editing 1 Content PB Joce',pic:'PRODUKSI',chk:false,real:''},
+  {id:5,w:'09:30-10:00',p:'Research & stok carousel Tale Studio — Buat brief desain Tale Studio',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'10:00-11:00',p:'Research referensi TikTok Domination — Buat brief desain TikTok Domination 3',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'10:00-10:15',p:'QC Video PB Joce ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:8,w:'10:15-10:35',p:'Revisi (jika ada)',pic:'PRODUKSI',chk:false,real:''},
+  {id:9,w:'10:35-15:00',p:'Editing 5 Content Podcast Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:10,w:'11:00-11:00',p:'Delegasi Edit video maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'13:00-13:05',p:'Schedule post Azkafun feed instagram 2 post',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'13:30-14:00',p:'Cek stok posting semua client sebelum libur',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'14:00-15:00',p:'Tanya client & list hotel ke Ibu Maya & delegasi kak fenny & QC video Joce',pic:'CREATIVE',chk:false,real:''},
+  {id:15,w:'14:00-16:00',p:'Meeting Client Glowsense',pic:'PAK AGUNG',chk:false,real:''},
+  {id:16,w:'15:00-16:00',p:'Follow up VO Ibu Maya (jika belum) & delegasi revisi video',pic:'CREATIVE',chk:false,real:''},
+  {id:17,w:'15:00-15:15',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:18,w:'15:15-16:00',p:'Revisi Content (jika ada)',pic:'PRODUKSI',chk:false,real:''},
+  {id:19,w:'16:00-17:00',p:'Propose desain & video terbaru (listing desain & video)',pic:'CREATIVE',chk:false,real:''},
+  {id:20,w:'16:00-17:00',p:'Editing 1 Content Ads Tale Studio',pic:'PRODUKSI',chk:false,real:''},
+  {id:21,w:'17:00-18:00',p:'Posting & scheduling konten TikTok Domination, Tale Studio & Maheswara saat libur',pic:'CREATIVE',chk:false,real:''},
+  {id:22,w:'17:00-17:15',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:23,w:'17:15-18:00',p:'Revisi Content (Jika Ada)',pic:'PRODUKSI',chk:false,real:''},
+],
+// 27 Mei LIBUR IDUL ADHA
+'2026-05-28':[
+  {id:1,w:'09:00-09:15',p:'Update to do list editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:2,w:'09:00-11:00',p:'Meeting Client Glowsense',pic:'PAK AGUNG',chk:false,real:''},
+  {id:3,w:'09:15-12:00',p:'Editing Maheswara 3 video',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:5,w:'13:00-13:15',p:'QC Video ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:6,w:'13:15-14:00',p:'Revisi Content (jika ada)',pic:'PRODUKSI',chk:false,real:''},
+  {id:7,w:'16:30-18:00',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:false,real:''},
+],
+'2026-05-29':[
+  {id:1,w:'09:00-09:15',p:'Update client Azkafun & Saku Laundry terkait info shooting',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:15',p:'Update to do list editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:15-10:00',p:'Prepare props shooting Saku Laundry & list kebutuhan shooting',pic:'CREATIVE',chk:false,real:''},
+  {id:4,w:'09:15-11:30',p:'Editing 3 Content Podcast Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:5,w:'10:00-16:00',p:'Ke ICE BSD event JOCE',pic:'PAK AGUNG',chk:false,real:''},
+  {id:6,w:'10:00-11:00',p:'Shooting konten di kantor',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'11:00-11:30',p:'Delegasi editing Maheswara (2 video)',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'11:30-12:00',p:'Cek stok posting semua client',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'11:30-11:40',p:'QC Content ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:10,w:'11:40-12:00',p:'Revisi content (jika ada)',pic:'PRODUKSI',chk:false,real:''},
+  {id:11,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'13:00-16:00',p:'Berangkat & shooting Saku Laundry',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'13:00-13:15',p:'List keperluan shooting saku laundry',pic:'PRODUKSI',chk:false,real:''},
+  {id:14,w:'13:15-18:00',p:'Shooting saku laundry',pic:'PRODUKSI',chk:false,real:''},
+  {id:15,w:'16:00-16:30',p:'Buat brief Tale Studio (3 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'16:30-17:00',p:'Buat brief TikTok Domination (3 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:17,w:'17:00-17:30',p:'Delegasi desain ke Kak Kenny & tentukan prioritas minggu depan',pic:'CREATIVE',chk:false,real:''},
+  {id:18,w:'17:30-18:00',p:'Schedule post semua client',pic:'CREATIVE',chk:false,real:''},
+],
+// ── W1 JUNI ──
+'2026-06-02':[
+  {id:1,w:'09:00-11:00',p:'Susun timeframe kerja minggu ini',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-11:00',p:'Update Time Frame 1 Minggu',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:30-10:30',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:false,real:''},
+  {id:4,w:'10:30-12:30',p:'Meeting Client Glowsence',pic:'PAK AGUNG',chk:false,real:''},
+  {id:5,w:'11:00-12:00',p:'Research topik podcast Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'11:00-12:00',p:'Mencari 10 Reference Konten Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:7,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:9,w:'13:00-14:30',p:'Research lanjutan podcast Maheswara (vendor, angle pembahasan, flow podcast)',pic:'CREATIVE',chk:false,real:''},
+  {id:10,w:'13:00-15:00',p:'Recycle 3 Podcast Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:11,w:'14:00-16:00',p:'Meeting Client JOSEI',pic:'PAK AGUNG',chk:false,real:''},
+  {id:12,w:'14:30-15:30',p:'Susun draft pertanyaan podcast versi 1',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'15:00-15:20',p:'Revisi Konten (jika ada)',pic:'PRODUKSI',chk:false,real:''},
+  {id:14,w:'15:20-16:00',p:'Membuat Script Konten Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:15,w:'15:30-16:30',p:'Buat brief Maheswara (4 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'16:00-16:15',p:'Prepare Shooting Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:17,w:'16:15-18:00',p:'Shooting Azkafun',pic:'PRODUKSI',chk:false,real:'reschedule ke minggu depan karena scriptnya masih proses dan waktunya sudah mendekati jam pulang.'},
+  {id:18,w:'16:30-17:00',p:'Buat brief Azkafun (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:19,w:'17:00-17:30',p:'Buat brief Tale Studio (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:20,w:'17:30-18:00',p:'Buat brief TikTok Domination (2 brief) & delegasi ke designer',pic:'CREATIVE',chk:false,real:'Edit story request Maheswara & post tag client'},
+  {id:21,w:'19:00-21:00',p:'Meeting Client Maheswara',pic:'PAK AGUNG',chk:false,real:''},
+],
+'2026-06-03':[
+  {id:1,w:'09:00-10:30',p:'Finalisasi pertanyaan podcast Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:10',p:'Update List Editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:10-11:30',p:'Editing 3 Konten Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'10:30-11:30',p:'Buat catatan hasil meeting (tabel)',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'11:30-12:00',p:'Follow up kebutuhan request Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'11:30-11:40',p:'QC Content Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:7,w:'11:40-12:00',p:'Revisi (Jika Perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:8,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:10,w:'13:00-14:00',p:'Buat brief Maheswara pertanyaan shooting',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'13:00-16:00',p:'Editing 3 Konten Azkafun',pic:'PRODUKSI',chk:false,real:'belum shooting jadi diganti dengan tambahan 3 output maheswara.'},
+  {id:12,w:'14:00-14:30',p:'Delegasi revisi & reminder',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'14:30-15:00',p:'Delegasi desain ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'15:00-15:30',p:'Buat brief Tale Studio (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:15,w:'15:30-16:30',p:'QC video Maheswara & list revisi',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'16:00-16:15',p:'QC Content Azkafun',pic:'PRODUKSI',chk:false,real:'belum shooting jadi diganti dengan tambahan 3 output maheswara.'},
+  {id:17,w:'16:15-17:00',p:'Revisi (Jika Perlu)',pic:'PRODUKSI',chk:false,real:'belum shooting jadi diganti dengan tambahan 3 output maheswara.'},
+  {id:18,w:'16:30-17:00',p:'QC desain',pic:'CREATIVE',chk:false,real:''},
+  {id:19,w:'17:00-18:00',p:'Posting & schedule posting content & follow up Acc video terbaru',pic:'CREATIVE',chk:false,real:''},
+],
+'2026-06-04':[
+  {id:1,w:'09:00-09:30',p:'Final cek pertanyaan podcast',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:15',p:'Update List Editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:15-10:00',p:'Prepare Shooting Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'09:30-10:30',p:'Delegasi brief ke designer (revisi desain)',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'10:00-16:00',p:'Shooting Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:6,w:'10:30-11:00',p:'Shooting Podcast Maheswara — Delegasi editor',pic:'CREATIVE',chk:false,real:'Buat timeline menuju pameran bridestory'},
+  {id:7,w:'11:00-12:00',p:'Delegasi brief ke designer',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'11:30-12:00',p:'Persiapan alat & kebutuhan shooting',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:10,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:11,w:'13:00-17:00',p:'Buat list request ibu Maya by chat',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'17:00-17:30',p:'QC video & desain',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'17:30-18:00',p:'Catatan hasil shooting & follow up editor',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'18:00-18:36',p:'Buat catatan request ibu maya dari export chat',pic:'CREATIVE',chk:false,real:''},
+],
+'2026-06-05':[
+  {id:1,w:'09:00-11:00',p:'Meeting Client Glowsence',pic:'PAK AGUNG',chk:false,real:''},
+  {id:2,w:'09:00-10:00',p:'Review hasil shooting podcast Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:3,w:'09:00-09:15',p:'Update List Editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'09:15-10:00',p:'Editing 1 Konten Azkafun',pic:'PRODUKSI',chk:false,real:'belum shooting jadi diganti dengan tambahan 6 output maheswara.'},
+  {id:5,w:'10:00-10:30',p:'Delegasi editing podcast Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'10:00-10:15',p:'QC Content Azkafun',pic:'PRODUKSI',chk:false,real:'belum shooting jadi diganti dengan tambahan 6 output maheswara.'},
+  {id:7,w:'10:15-10:30',p:'Revisi (Jika Perlu)',pic:'PRODUKSI',chk:false,real:'belum shooting jadi diganti dengan tambahan 6 output maheswara.'},
+  {id:8,w:'10:30-11:00',p:'Brief potongan konten podcast',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'10:30-14:00',p:'Editing 3 Konten Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:10,w:'11:00-12:00',p:'Script video Joce',pic:'CREATIVE',chk:false,real:'Mengerjakan list link video untuk ads'},
+  {id:11,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:13,w:'13:00-14:00',p:'Buat brief Maheswara (3 brief)',pic:'CREATIVE',chk:false,real:'5 brief'},
+  {id:14,w:'13:30-15:00',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:false,real:''},
+  {id:15,w:'14:00-14:30',p:'Buat brief Azkafun (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'14:00-14:15',p:'QC Content Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:17,w:'14:15-18:00',p:'Revisi (Jika Perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:18,w:'14:30-15:00',p:'Buat brief Tale Studio (1 brief)',pic:'CREATIVE',chk:false,real:'masih ada stok'},
+  {id:19,w:'15:00-15:30',p:'Buat brief TikTok Domination (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:20,w:'15:30-16:00',p:'Delegasi desain ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:21,w:'16:00-17:00',p:'Tentukan prioritas konten minggu depan',pic:'CREATIVE',chk:false,real:'Meeting bersama maheswara QC 9 video & list 7 revisi — listing link video & desain terbaru untuk minta acc ibu maya'},
+  {id:22,w:'16:00-18:00',p:'Meeting Client Maheswara',pic:'PAK AGUNG',chk:false,real:''},
+  {id:23,w:'17:00-18:00',p:'Schedule posting & cek stok seluruh client',pic:'CREATIVE',chk:false,real:'dikerjakan after jam kerja'},
+],
+// ── W2 JUNI ──
+'2026-06-08':[
+  {id:1,w:'09:00-11:00',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:false,real:''},
+  {id:2,w:'09:00-11:00',p:'Susun timeframe kerja minggu ini',pic:'CREATIVE',chk:false,real:''},
+  {id:3,w:'09:00-10:30',p:'Update Time Frame 1 Minggu ke depan',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'10:30-12:00',p:'Revisi 4 Content Video Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:5,w:'11:00-11:30',p:'Follow up rundown wedding Balai Sudirman',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'11:30-12:00',p:'Cek stok seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:9,w:'13:00-14:00',p:'Brief Maheswara (4 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:10,w:'13:00-13:30',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:11,w:'13:30-14:00',p:'Editing Order Video Pak Agung',pic:'PRODUKSI',chk:false,real:''},
+  {id:12,w:'14:00-16:00',p:'Meeting Client Josei',pic:'PAK AGUNG',chk:false,real:''},
+  {id:13,w:'14:00-14:30',p:'Brief Azkafun (2 brief)',pic:'CREATIVE',chk:false,real:'output 4 desain'},
+  {id:14,w:'14:00-14:10',p:'Prepare Shooting Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:15,w:'14:10-16:30',p:'Shooting Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:16,w:'14:30-14:45',p:'Brief Tale Studio (1 brief)',pic:'CREATIVE',chk:false,real:'Research bahan brief Maheswara'},
+  {id:17,w:'14:45-15:00',p:'Brief TikTok Domination (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:18,w:'15:00-15:15',p:'Delegasi seluruh brief ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:19,w:'15:15-16:15',p:'Susun 10 pertanyaan konten reguler Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:20,w:'16:15-17:15',p:'Susun 10 pertanyaan Wedding Market Fair',pic:'CREATIVE',chk:false,real:''},
+  {id:21,w:'16:30-17:00',p:'Editing 3 Content Video Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:22,w:'17:00-17:30',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:23,w:'17:15-18:00',p:'Posting seluruh client & QC desain yang sudah masuk',pic:'CREATIVE',chk:false,real:''},
+  {id:24,w:'17:30-17:50',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:25,w:'17:50-18:00',p:'Update realisasi',pic:'PRODUKSI',chk:false,real:''},
+],
+'2026-06-09':[
+  {id:1,w:'09:00-11:00',p:'Meeting Client Josei',pic:'PAK AGUNG',chk:false,real:''},
+  {id:2,w:'09:00-09:30',p:'Follow up rundown wedding Balai Sudirman',pic:'CREATIVE',chk:false,real:''},
+  {id:3,w:'09:00-09:15',p:'Update to do list editing ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'09:15-11:00',p:'Editing 4 Content Video Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:5,w:'09:30-10:30',p:'Brief Maheswara (4 brief)',pic:'CREATIVE',chk:false,real:'6 output'},
+  {id:6,w:'10:30-11:00',p:'Brief Azkafun (2 brief)',pic:'CREATIVE',chk:false,real:'Diganti dengan brief Maheswara'},
+  {id:7,w:'11:00-11:30',p:'Brief Tale Studio (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'11:00-11:30',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:9,w:'11:30-12:00',p:'Brief TikTok Domination (1 brief)',pic:'CREATIVE',chk:false,real:'Diganti dengan brief Maheswara'},
+  {id:10,w:'11:30-12:00',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:11,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:13,w:'13:00-13:15',p:'Delegasi seluruh brief ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'13:00-15:00',p:'Editing 4 Content Video Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:15,w:'13:15-14:15',p:'Susun 10 pertanyaan konten reguler Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'14:00-16:00',p:'Meeting Client Glowsence',pic:'PAK AGUNG',chk:false,real:''},
+  {id:17,w:'14:15-15:15',p:'Susun Journey Pameran Wedding Market',pic:'CREATIVE',chk:false,real:''},
+  {id:18,w:'15:00-15:30',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:19,w:'15:15-16:15',p:'Susun 10 pertanyaan Wedding Market Fair',pic:'CREATIVE',chk:false,real:'QC desain, video & delegasi revisi'},
+  {id:20,w:'15:30-17:00',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:21,w:'16:15-17:00',p:'QC desain masuk',pic:'CREATIVE',chk:false,real:''},
+  {id:22,w:'17:00-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:23,w:'17:00-17:45',p:'Upload RAW All Client Ke Draft',pic:'PRODUKSI',chk:false,real:''},
+  {id:24,w:'17:45-18:00',p:'Update realisasi',pic:'PRODUKSI',chk:false,real:''},
+],
+'2026-06-10':[
+  {id:1,w:'09:00-09:30',p:'Follow up rundown wedding Balai Sudirman',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:15',p:'Update to do list editing ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:15-11:00',p:'Editing 3 Content Video Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'09:30-10:30',p:'Brief Maheswara (4 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'10:30-11:00',p:'Brief Azkafun (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'11:00-11:30',p:'Brief Tale Studio (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'11:00-11:30',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:8,w:'11:30-12:00',p:'Brief TikTok Domination (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'11:30-12:00',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:10,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:12,w:'13:00-13:15',p:'Delegasi seluruh brief ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'13:00-15:00',p:'Editing 4 Content Video Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:14,w:'13:15-14:15',p:'Susun 10 pertanyaan konten reguler Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:15,w:'14:15-15:15',p:'Finalisasi pertanyaan vendor & Bu Maya',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'15:00-15:30',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:false,real:''},
+  {id:17,w:'15:15-16:15',p:'Susun 10 pertanyaan Wedding Market Fair',pic:'CREATIVE',chk:false,real:''},
+  {id:18,w:'15:30-17:00',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:19,w:'16:15-17:00',p:'QC desain masuk',pic:'CREATIVE',chk:false,real:''},
+  {id:20,w:'17:00-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:21,w:'17:00-18:00',p:'Update realisasi',pic:'PRODUKSI',chk:false,real:''},
+],
+'2026-06-11':[
+  {id:1,w:'09:00-10:00',p:'Brief Maheswara (3 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:15',p:'Update to do list editing',pic:'PRODUKSI',chk:true,real:''},
+  {id:3,w:'09:15-11:30',p:'Editing 4 Content Video Maheswara',pic:'PRODUKSI',chk:true,real:''},
+  {id:4,w:'10:00-10:30',p:'Brief Azkafun (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'10:30-11:00',p:'Brief Tale Studio (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'11:00-11:30',p:'Brief TikTok Domination (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'11:30-11:45',p:'Delegasi seluruh brief ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'11:30-12:00',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:true,real:''},
+  {id:9,w:'11:45-12:00',p:'Follow up rundown wedding Balai Sudirman',pic:'CREATIVE',chk:false,real:''},
+  {id:10,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:true,real:''},
+  {id:12,w:'13:00-14:00',p:'Checklist kebutuhan Bride Story',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'13:00-14:00',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:true,real:''},
+  {id:14,w:'14:00-14:15',p:'Prepare Shooting Saku Laundry',pic:'PRODUKSI',chk:true,real:''},
+  {id:15,w:'14:00-15:00',p:'List shot Bride Story',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'14:15-17:45',p:'Shooting Saku Laundry',pic:'PRODUKSI',chk:true,real:''},
+  {id:17,w:'15:00-16:00',p:'Persiapan interview & kebutuhan event',pic:'CREATIVE',chk:false,real:''},
+  {id:18,w:'16:00-17:00',p:'QC desain masuk',pic:'CREATIVE',chk:false,real:''},
+  {id:19,w:'17:00-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:20,w:'17:45-18:00',p:'Update realisasi',pic:'PRODUKSI',chk:true,real:''},
+],
+'2026-06-12':[
+  {id:1,w:'09:00-11:00',p:'Meeting Client Glowsence',pic:'PAK AGUNG',chk:false,real:''},
+  {id:2,w:'09:00-10:00',p:'Brief Maheswara (3 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:3,w:'09:00-09:15',p:'Update to do list editing',pic:'PRODUKSI',chk:true,real:''},
+  {id:4,w:'09:15-15:00',p:'Editing 10 Content Saku Laundry',pic:'PRODUKSI',chk:false,real:'Baru jadi 8 konten karena kurang B roll dan satu lagi blm shooting'},
+  {id:5,w:'10:00-10:30',p:'Brief Azkafun (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'10:30-11:00',p:'Brief Tale Studio (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'11:00-11:30',p:'Brief TikTok Domination (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'11:30-11:45',p:'Delegasi seluruh brief ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'11:45-12:00',p:'Follow up rundown wedding Balai Sudirman',pic:'CREATIVE',chk:false,real:''},
+  {id:10,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:true,real:''},
+  {id:12,w:'13:00-14:00',p:'Checklist kebutuhan Bride Story',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'14:00-15:00',p:'List shot Bride Story',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'15:00-15:30',p:'QC Content Ke Syafira',pic:'PRODUKSI',chk:true,real:''},
+  {id:15,w:'15:00-16:00',p:'Persiapan interview & kebutuhan event',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'15:30-17:00',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:true,real:''},
+  {id:17,w:'16:00-17:00',p:'QC desain masuk',pic:'CREATIVE',chk:false,real:''},
+  {id:18,w:'16:30-18:00',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:false,real:''},
+  {id:19,w:'17:00-17:15',p:'Update Shoot List Ke Syafira Untuk Bridestory Fair Dan Wedding Di Balai Sudirman',pic:'PRODUKSI',chk:true,real:''},
+  {id:20,w:'17:00-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:21,w:'17:15-17:50',p:'Bikin shoot list',pic:'PRODUKSI',chk:true,real:''},
+  {id:22,w:'17:50-18:00',p:'Update realisasi',pic:'PRODUKSI',chk:true,real:''},
+  {id:23,w:'20:00-21:30',p:'Meeting dengan Adrian Laptop',pic:'PAK AGUNG',chk:false,real:''},
+],
+// ── W3 JUNI ──
+'2026-06-15':[
+  {id:1,w:'09:00-10:30',p:'Update Time Frame 1 Minggu',pic:'PRODUKSI',chk:false,real:''},
+  {id:2,w:'10:30-11:00',p:'Editing Saku Laundry',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'11:30-12:00',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:5,w:'13:00-13:30',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:6,w:'13:30-17:00',p:'Editing 5 Konten Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:7,w:'17:00-17:20',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:8,w:'17:20-17:50',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:9,w:'17:50-18:00',p:'Update Realisasi',pic:'PRODUKSI',chk:false,real:''},
+],
+'2026-06-17':[
+  {id:1,w:'08:00-09:15',p:'Meeting Client Josei',pic:'PAK AGUNG',chk:false,real:''},
+  {id:2,w:'09:00-10:00',p:'Daily update client, Brief Maheswara (4 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:3,w:'09:00-09:15',p:'Update to do list Editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'09:15-10:00',p:'G-Meet Dengan Pak Agung',pic:'PRODUKSI',chk:false,real:''},
+  {id:5,w:'09:30-10:00',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:false,real:''},
+  {id:6,w:'10:00-10:30',p:'Brief TikTok Domination (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'10:00-12:00',p:'Editing 3 Konten Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:8,w:'10:15-11:00',p:'Meeting Client Glowsesnse',pic:'PAK AGUNG',chk:false,real:''},
+  {id:9,w:'10:30-11:00',p:'Brief Tale Studio (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:10,w:'11:00-11:15',p:'Delegasi seluruh brief ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'11:15-12:00',p:'Info progress video Saku Laundry',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:14,w:'13:00-14:00',p:'Review benchmark Adrian Laptop & catat elemen visual yang bisa diadaptasi',pic:'CREATIVE',chk:false,real:''},
+  {id:15,w:'13:00-13:30',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:16,w:'13:30-14:00',p:'Revisi (jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:17,w:'14:00-15:00',p:'Susun positioning Adrian Laptop: fokus utama beli laptop, bukan jual laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:18,w:'14:00-15:00',p:'Editing 2 Konten Saku Laundry',pic:'PRODUKSI',chk:false,real:''},
+  {id:19,w:'15:00-16:00',p:'Susun arah brand communication Adrian Laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:20,w:'15:00-15:30',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:21,w:'15:30-17:00',p:'Editing 3 Konten Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:22,w:'16:00-17:00',p:'QC hasil desain masuk',pic:'CREATIVE',chk:false,real:''},
+  {id:23,w:'17:00-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:24,w:'17:00-17:30',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:25,w:'17:30-17:50',p:'Revisi (Jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:26,w:'17:50-18:00',p:'Update Realisasi',pic:'PRODUKSI',chk:false,real:''},
+],
+'2026-06-18':[
+  {id:1,w:'09:00-10:00',p:'Brief Maheswara (4 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:15',p:'Update to do list',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:15-14:00',p:'Editing 6 Konten Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'10:00-10:30',p:'Brief TikTok Domination (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'10:30-11:00',p:'Brief Tale Studio (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'11:00-11:15',p:'Delegasi seluruh brief ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'11:15-12:00',p:'Susun konsep tampilan video Instagram Adrian Laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:10,w:'13:00-14:00',p:'Breakdown konsep Adrian Laptop: 80% beli laptop, 20% jual laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'14:00-14:30',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:12,w:'14:00-15:00',p:'Susun draft content plan 1 minggu Adrian Laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'14:30-15:00',p:'Revisi (Jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:14,w:'15:00-16:00',p:'Buat contoh angle video: "daripada gadai, jual laptop kamu aja"',pic:'CREATIVE',chk:false,real:''},
+  {id:15,w:'15:00-16:30',p:'Mencari Video Testimoni, BTS, dan Rekomendasi',pic:'PRODUKSI',chk:false,real:''},
+  {id:16,w:'16:00-17:00',p:'QC hasil desain & follow up progress editor',pic:'CREATIVE',chk:false,real:''},
+  {id:17,w:'16:30-17:00',p:'Update realisasi',pic:'PRODUKSI',chk:false,real:''},
+  {id:18,w:'17:00-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:false,real:''},
+],
+'2026-06-19':[
+  {id:1,w:'09:00-10:00',p:'Brief Maheswara (4 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:15',p:'Update to do list',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:15-14:00',p:'Editing 6 Konten Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'10:00-10:30',p:'Brief TikTok Domination (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'10:00-11:30',p:'Meeting Client Josei',pic:'PAK AGUNG',chk:false,real:''},
+  {id:6,w:'10:30-11:00',p:'Brief Tale Studio (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'11:00-11:15',p:'Delegasi seluruh brief ke Kak Fani',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'11:15-12:00',p:'Finalisasi konsep visual video Adrian Laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:10,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:11,w:'13:00-14:00',p:'Finalisasi brand communication Adrian Laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'14:00-14:30',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:13,w:'14:00-15:00',p:'Finalisasi draft content plan 1 minggu Adrian Laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'14:00-15:00',p:'Meeting Client Glowsense',pic:'PAK AGUNG',chk:false,real:''},
+  {id:15,w:'14:30-15:00',p:'Revisi (Jika perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:16,w:'15:00-16:00',p:'Rapikan materi Adrian Laptop untuk dikirim/dipresent ke client',pic:'CREATIVE',chk:false,real:''},
+  {id:17,w:'15:00-16:30',p:'Update Realisasi',pic:'PRODUKSI',chk:false,real:''},
+  {id:18,w:'16:00-17:00',p:'Evaluasi stok konten Maheswara, TikTok Domination, Tale Studio',pic:'CREATIVE',chk:false,real:''},
+  {id:19,w:'16:00-17:15',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:false,real:''},
+  {id:20,w:'16:30-17:00',p:'Mencari Video Testimoni, BTS, dan Rekomendasi',pic:'PRODUKSI',chk:false,real:''},
+  {id:21,w:'17:00-18:00',p:'Posting seluruh client & schedule konten weekend',pic:'CREATIVE',chk:false,real:''},
+],
+// ── W4 JUNI ──
+'2026-06-22':[
+  {id:1,w:'08:30-09:30',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:true,real:''},
+  {id:2,w:'09:00-10:00',p:'Susun timeframe kerja minggu ini',pic:'CREATIVE',chk:true,real:''},
+  {id:3,w:'09:00-11:00',p:'Update Time Frame 1 Minggu',pic:'PRODUKSI',chk:true,real:''},
+  {id:4,w:'09:30-10:30',p:'Meeting Client Josei',pic:'PAK AGUNG',chk:true,real:''},
+  {id:5,w:'10:00-10:30',p:'Review stok Maheswara & cek konten yang habis hari ini',pic:'CREATIVE',chk:true,real:''},
+  {id:6,w:'10:30-10:45',p:'Delegasi editing Maheswara: 3 video Wedding Market Fair + 2 video konten reguler',pic:'CREATIVE',chk:true,real:''},
+  {id:7,w:'10:45-11:30',p:'Update journey/to-do list Maheswara menuju Wedding Market Fair',pic:'CREATIVE',chk:true,real:''},
+  {id:8,w:'10:45-11:30',p:'Meeting Glowssence',pic:'PAK AGUNG',chk:true,real:''},
+  {id:9,w:'11:00-11:30',p:'Update stok content Maheswara',pic:'PRODUKSI',chk:true,real:''},
+  {id:10,w:'11:30-12:00',p:'Cek flow editing & ACC konten Maheswara',pic:'CREATIVE',chk:true,real:''},
+  {id:11,w:'11:30-15:00',p:'Editing 7 Content Maheswara',pic:'PRODUKSI',chk:true,real:''},
+  {id:12,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:true,real:''},
+  {id:13,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:true,real:''},
+  {id:14,w:'13:00-14:00',p:'Brief Maheswara (4 brief)',pic:'CREATIVE',chk:true,real:''},
+  {id:15,w:'14:00-14:45',p:'Brief Adrian Laptop (3 brief)',pic:'CREATIVE',chk:true,real:''},
+  {id:16,w:'14:45-15:00',p:'Brief Azkafun (1 brief)',pic:'CREATIVE',chk:true,real:''},
+  {id:17,w:'15:00-15:15',p:'Delegasi brief desain ke Kak Femi',pic:'CREATIVE',chk:true,real:''},
+  {id:18,w:'15:00-16:00',p:'QC Content',pic:'PRODUKSI',chk:true,real:''},
+  {id:19,w:'15:15-16:45',p:'Upload Thread Maheswara maksimal 6 konten',pic:'CREATIVE',chk:true,real:''},
+  {id:20,w:'16:00-17:30',p:'Revisi (Jika Perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:21,w:'16:45-17:15',p:'Follow up editor & QC hasil masuk',pic:'CREATIVE',chk:true,real:''},
+  {id:22,w:'17:15-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:true,real:''},
+  {id:23,w:'17:30-18:00',p:'Update Realisasi',pic:'PRODUKSI',chk:false,real:''},
+],
+'2026-06-23':[
+  {id:1,w:'09:00-10:00',p:'Review hasil edit Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:15',p:'Update to do list editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:15-14:00',p:'Editing 7 Content Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'10:00-10:30',p:'ACC / revisi konten Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'10:30-11:00',p:'Follow up kebutuhan Wedding Market Fair',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'11:00-12:00',p:'Brief Maheswara (3 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:9,w:'13:00-13:45',p:'Brief Adrian Laptop (3 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:10,w:'13:45-14:00',p:'Brief Azkafun (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'14:00-14:15',p:'Brief TikTok Domination (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'14:00-15:00',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:13,w:'14:15-14:30',p:'Delegasi brief ke Kak Femi',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'14:30-16:00',p:'Upload Thread Maheswara (maks. 6 konten)',pic:'CREATIVE',chk:false,real:''},
+  {id:15,w:'15:00-16:00',p:'Revisi (Jika Perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:16,w:'16:00-17:00',p:'Follow up editor & QC desain masuk',pic:'CREATIVE',chk:false,real:''},
+  {id:17,w:'16:00-17:30',p:'Mencari Referensi Content Azkafun',pic:'PRODUKSI',chk:false,real:'Client Azkafun Di hold'},
+  {id:18,w:'17:00-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:19,w:'17:30-18:00',p:'Update Realisasi',pic:'PRODUKSI',chk:false,real:''},
+],
+'2026-06-24':[
+  {id:1,w:'09:00-10:00',p:'Monitoring konten Maheswara Wedding Market Fair',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:15',p:'Update to do list editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:15-14:00',p:'Editing 7 Content Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'10:00-11:00',p:'Follow up kebutuhan konten event',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'11:00-12:00',p:'Pengembangan konsep Adrian Laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:8,w:'13:00-14:00',p:'Brief Adrian Laptop (4 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'14:00-14:30',p:'Brief Maheswara (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:10,w:'14:00-15:00',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:11,w:'14:30-14:45',p:'Brief Azkafun (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'14:45-15:00',p:'Brief Tale Studio (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'15:00-15:15',p:'Delegasi brief ke Kak Femi',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'15:00-16:00',p:'Revisi (Jika Perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:15,w:'15:15-16:45',p:'Upload Thread Maheswara (maks. 6 konten)',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'16:00-17:30',p:'Mencari Referensi Content Azkafun',pic:'PRODUKSI',chk:false,real:'Client Azkafun Di hold'},
+  {id:17,w:'16:45-17:15',p:'QC hasil desain masuk',pic:'CREATIVE',chk:false,real:''},
+  {id:18,w:'17:15-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:19,w:'17:30-18:00',p:'Update Realisasi',pic:'PRODUKSI',chk:false,real:''},
+],
+'2026-06-25':[
+  {id:1,w:'09:00-10:00',p:'Review progres seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:2,w:'09:00-09:15',p:'Update to do list editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:3,w:'09:15-14:00',p:'Editing 7 Content Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'10:00-11:00',p:'Finalisasi positioning Adrian Laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:5,w:'11:00-12:00',p:'Finalisasi content plan Adrian Laptop',pic:'CREATIVE',chk:false,real:''},
+  {id:6,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:8,w:'13:00-14:00',p:'Brief Adrian Laptop (3 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'14:00-16:30',p:'Training tim Adrian Laptop',pic:'PAK AGUNG',chk:false,real:''},
+  {id:10,w:'14:00-14:30',p:'Brief Maheswara (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'14:00-15:00',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:12,w:'14:30-15:00',p:'Brief Azkafun (2 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:13,w:'15:00-15:15',p:'Brief Tale Studio (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'15:00-16:00',p:'Revisi (Jika Perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:15,w:'15:15-15:30',p:'Delegasi brief ke Kak Femi',pic:'CREATIVE',chk:false,real:''},
+  {id:16,w:'15:30-17:00',p:'Upload Thread Maheswara (maks. 6 konten)',pic:'CREATIVE',chk:false,real:'kendala memori hp penuh'},
+  {id:17,w:'16:00-17:30',p:'Mencari Referensi Content Azkafun',pic:'PRODUKSI',chk:false,real:'Azkafun Di hold'},
+  {id:18,w:'17:00-17:30',p:'Schedule posting weekend',pic:'CREATIVE',chk:false,real:''},
+  {id:19,w:'17:30-18:00',p:'Susun prioritas minggu depan',pic:'CREATIVE',chk:false,real:''},
+  {id:20,w:'17:30-18:00',p:'Update Realisasi',pic:'PRODUKSI',chk:false,real:''},
+],
+'2026-06-26':[
+  {id:1,w:'08:30-09:30',p:'Meeting Client Qwell',pic:'PAK AGUNG',chk:false,real:'Mundur jadi 16.30'},
+  {id:2,w:'09:00-10:00',p:'Susun timeframe kerja minggu ini',pic:'CREATIVE',chk:false,real:''},
+  {id:3,w:'09:00-09:15',p:'Update to do list editing',pic:'PRODUKSI',chk:false,real:''},
+  {id:4,w:'09:15-14:00',p:'Editing 7 Content Maheswara',pic:'PRODUKSI',chk:false,real:''},
+  {id:5,w:'09:30-10:30',p:'Meeting Client Josei',pic:'PAK AGUNG',chk:false,real:''},
+  {id:6,w:'10:00-10:30',p:'Review stok Maheswara & cek konten yang habis hari ini',pic:'CREATIVE',chk:false,real:''},
+  {id:7,w:'10:30-10:45',p:'Delegasi editing Maheswara: 3 video Wedding Market Fair + 2 video konten reguler',pic:'CREATIVE',chk:false,real:''},
+  {id:8,w:'10:45-11:30',p:'Update journey/to-do list Maheswara menuju Wedding Market Fair',pic:'CREATIVE',chk:false,real:''},
+  {id:9,w:'10:45-11:30',p:'Meeting Glowssence',pic:'PAK AGUNG',chk:false,real:'Mundur jadi besok'},
+  {id:10,w:'11:30-12:00',p:'Cek flow editing & ACC konten Maheswara',pic:'CREATIVE',chk:false,real:''},
+  {id:11,w:'12:00-13:00',p:'Istirahat',pic:'CREATIVE',chk:false,real:''},
+  {id:12,w:'12:00-13:00',p:'Istirahat',pic:'PRODUKSI',chk:false,real:''},
+  {id:13,w:'13:00-14:00',p:'Brief Maheswara (4 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:14,w:'14:00-14:45',p:'Brief Adrian Laptop (3 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:15,w:'14:00-15:00',p:'QC',pic:'PRODUKSI',chk:false,real:''},
+  {id:16,w:'14:45-15:00',p:'Brief Azkafun (1 brief)',pic:'CREATIVE',chk:false,real:''},
+  {id:17,w:'15:00-15:15',p:'Delegasi brief desain ke Kak Femi',pic:'CREATIVE',chk:false,real:''},
+  {id:18,w:'15:00-16:00',p:'Revisi (Jika Perlu)',pic:'PRODUKSI',chk:false,real:''},
+  {id:19,w:'15:15-16:45',p:'Upload Thread Maheswara maksimal 6 konten',pic:'CREATIVE',chk:false,real:''},
+  {id:20,w:'16:00-17:30',p:'Mencari Referensi Content Azkafun',pic:'PRODUKSI',chk:false,real:''},
+  {id:21,w:'16:45-17:15',p:'Follow up editor & QC hasil masuk',pic:'CREATIVE',chk:false,real:''},
+  {id:22,w:'17:15-18:00',p:'Posting seluruh client',pic:'CREATIVE',chk:false,real:''},
+  {id:23,w:'17:30-18:00',p:'Update Realisasi',pic:'PRODUKSI',chk:false,real:''},
+]};
+
+// Week structure dibuat otomatis mengikuti kalender asli (Senin-Jumat per bulan).
+// Penomoran minggu mengikuti urutan minggu DALAM bulan tsb (W1, W2, W3...) bukan global.
+const MONTH_ID=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function isoDate(d){return d.toISOString().slice(0,10);}
+function mondayOf(d){const x=new Date(d);const day=x.getDay();const diff=(day===0?-6:1-day);x.setDate(x.getDate()+diff);return x;}
+function buildCalendarWeeks(startStr,endStr){
+  // Menghasilkan array {lbl, monthKey, dates:[Senin..Jumat]} berdasarkan kalender asli.
+  let cur=mondayOf(new Date(startStr+'T00:00:00'));
+  const end=new Date(endStr+'T00:00:00');
+  const weeks=[];
+  const monthCounter={}; // monthKey -> running week count
+  while(cur<=end){
+    const dates=[];
+    for(let i=0;i<5;i++){const dd=new Date(cur);dd.setDate(cur.getDate()+i);dates.push(isoDate(dd));}
+    // Tentukan bulan "pemilik" minggu ini = bulan dari hari Jumat (akhir minggu kerja), supaya minggu lintas-bulan masuk ke bulan yang lebih dominan
+    const ref=new Date(dates[2]+'T00:00:00'); // Rabu sebagai acuan tengah minggu
+    const mk=ref.getFullYear()+'-'+(ref.getMonth()+1);
+    monthCounter[mk]=(monthCounter[mk]||0)+1;
+    const lbl=`W${monthCounter[mk]} ${MONTH_ID[ref.getMonth()+1].slice(0,3)}`;
+    weeks.push({lbl,monthKey:mk,dates});
+    cur=new Date(cur);cur.setDate(cur.getDate()+7);
+  }
+  return weeks;
+}
+function futureEnd(){const e=new Date();e.setMonth(e.getMonth()+3);return isoDate(e);}
+const ALL_WEEKS=buildCalendarWeeks('2026-05-25',futureEnd());
+
+// Libur map
+const LIBUR={'2026-05-27':'Idul Adha','2026-06-01':'Hari Lahir Pancasila','2026-06-16':'Tahun Baru Islam 1448 H','2026-08-17':'HUT RI'};
+
+// ─── STATE ─────────────────────────────────────────────────
+let DATA={},role='',myPic='',activeWeek=0,activeFilter='ALL';
+let editId=null,editDate=null,modalMode='add';
+let pollTimer=null,lastHash='';
+
+function today(){const n=new Date();return`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;}
+function isRO(d){return d<'2026-06-27';}
+function getPwd(){return localStorage.getItem(PK)||'atv2026';}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(Math.imul(31,h)+s.charCodeAt(i))|0;return h.toString(36);}
+function pt(w){const r=w.replace(/\./g,':').replace(/\s/g,'').split('-')[0];const[h,m]=r.split(':').map(Number);return h*60+(m||0);}
+function sortT(a){return[...a].sort((x,y)=>pt(x.w)-pt(y.w)||['PAK AGUNG','CREATIVE','PRODUKSI'].indexOf(x.pic)-['PAK AGUNG','CREATIVE','PRODUKSI'].indexOf(y.pic));}
+
+// ─── LOCAL STORAGE ─────────────────────────────────────────
+function lSave(){
+  const s={};Object.keys(DATA).forEach(k=>{if(k>='2026-06-27')s[k]=DATA[k];else{
+    // save only real & chk for histori
+    s[k]=(DATA[k]||[]).map(t=>({id:t.id,chk:t.chk,real:t.real}));
+  }});
+  try{localStorage.setItem(LK,JSON.stringify(s));}catch(e){}
+}
+function lLoad(){
+  DATA=JSON.parse(JSON.stringify(SEED));
+  try{
+    const s=localStorage.getItem(LK);
+    if(!s)return;
+    const saved=JSON.parse(s);
+    Object.keys(saved).forEach(k=>{
+      if(k>='2026-06-27'){DATA[k]=saved[k];}
+      else{
+        // merge chk/real into seed
+        const map={};(saved[k]||[]).forEach(x=>{map[x.id]=x;});
+        (DATA[k]||[]).forEach(t=>{if(map[t.id]){t.chk=map[t.id].chk;t.real=map[t.id].real||'';}});
+      }
+    });
+  }catch(e){}
+}
+
+// ─── CLOUD ────────────────────────────────────────────────
+const CK='atv_creative_2026_v5';
+function setSyncUI(st,txt){const d=document.getElementById('syncDot'),t=document.getElementById('syncTxt');if(!d)return;d.className='dot'+(st==='s'?' s':st==='e'?' e':'');t.textContent=txt;}
+async function cloudGet(){
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:8000,system:'You are a key-value store. GET <key>: return ONLY stored JSON or null. No extra text.',messages:[{role:'user',content:`GET ${CK}`}]})});
+    if(!r.ok)return null;const d=await r.json();const t=d.content?.[0]?.text?.trim();
+    if(!t||t==='null')return null;return JSON.parse(t);
+  }catch(e){return null;}
+}
+async function cloudSet(payload){
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:50,system:'You are a key-value store. SET <key> <json>: store it, respond ONLY with {"ok":true}',messages:[{role:'user',content:`SET ${CK} ${JSON.stringify(payload)}`}]})});
+    return r.ok;
+  }catch(e){return false;}
+}
+async function doSync(){
+  setSyncUI('s','Sinkronisasi...');
+  const cloud=await cloudGet();
+  if(cloud&&typeof cloud==='object'){
+    const h=hash(JSON.stringify(cloud));
+    if(h!==lastHash){
+      // merge cloud into DATA
+      const base=JSON.parse(JSON.stringify(SEED));
+      Object.keys(cloud).forEach(k=>{
+        if(k>='2026-06-27'){base[k]=cloud[k];}
+        else{const map={};(cloud[k]||[]).forEach(x=>{map[x.id]=x;});(base[k]||[]).forEach(t=>{if(map[t.id]){t.chk=map[t.id].chk;t.real=map[t.id].real||'';}});}
+      });
+      DATA=base;lastHash=h;lSave();renderAll();
+    }
+    setSyncUI('ok','Tersinkron · '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}));
+  }else{setSyncUI('e','Offline · data lokal');}
+}
+async function push(){
+  setSyncUI('s','Menyimpan...');lSave();
+  const payload={};
+  Object.keys(DATA).forEach(k=>{
+    if(k>='2026-06-27'){payload[k]=DATA[k];}
+    else{payload[k]=(DATA[k]||[]).map(t=>({id:t.id,chk:t.chk,real:t.real}));}
+  });
+  const ok=await cloudSet(payload);
+  lastHash=hash(JSON.stringify(payload));
+  setSyncUI(ok?'ok':'e',ok?'Tersimpan · '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'Gagal sync · lokal OK');
+}
+function startPoll(){if(pollTimer)clearInterval(pollTimer);pollTimer=setInterval(doSync,30000);}
+
+// ─── AUTH ──────────────────────────────────────────────────
+function sw(id){['sRole','sPic','sPwd'].forEach(s=>document.getElementById(s).style.display=s===id?'flex':'none');}
+function showPic(){sw('sPic');}
+function showPwd(){sw('sPwd');document.getElementById('pwdIn').value='';document.getElementById('pwdErr').textContent='';}
+let myLabel=''; // display label (beda antara PAK AGUNG vs PA)
+function loginAdmin(){if(document.getElementById('pwdIn').value===getPwd())enter('admin','ALL','Admin');else{document.getElementById('pwdErr').textContent='Password salah.';document.getElementById('pwdIn').value='';}}
+function enter(r,pic,label){
+  role=r;myPic=pic;myLabel=label||pic;
+  ['sRole','sPic','sPwd'].forEach(s=>document.getElementById(s).style.display='none');
+  document.getElementById('app').style.display='block';
+  const b=document.getElementById('badge');
+  const cls=r==='admin'?'b-admin':r==='pa'?'b-passt':pic==='PAK AGUNG'?'b-pa':pic==='CREATIVE'?'b-cr':pic==='PRODUKSI'?'b-pr':'b-all';
+  b.textContent=myLabel;b.className='badge '+cls;
+  document.getElementById('btnCfg').style.display=r==='admin'?'flex':'none';
+  document.getElementById('statsWrap').style.display=r==='admin'?'block':'none';
+  document.getElementById('fab').style.display=(r==='admin'||r==='pa'||pic!=='ALL')?'flex':'none';
+  activeFilter=pic==='ALL'?'ALL':pic;
+  // set week to current
+  const td=today();
+  let wi=ALL_WEEKS.findIndex(w=>w.dates.includes(td));
+  activeWeek=wi>=0?wi:ALL_WEEKS.length-1;
+  renderAll();doSync();startPoll();
+}
+function logout(){if(pollTimer)clearInterval(pollTimer);role='';myPic='';document.getElementById('app').style.display='none';sw('sRole');}
+
+// ─── RENDER ────────────────────────────────────────────────
+function renderNav(){
+  document.getElementById('navWrap').innerHTML='<div class="tabs">'+ALL_WEEKS.map((w,i)=>`<button class="tab${i===activeWeek?' aw':''}" onclick="selW(${i})">${w.lbl}</button>`).join('')+'</div>';
+}
+function selW(i){activeWeek=i;renderAll();}
+
+function renderFilter(){
+  const all=[['ALL','Semua','fa'],['PAK AGUNG','PAK AGUNG','fpa'],['CREATIVE','CREATIVE','fcr'],['PRODUKSI','PRODUKSI','fpr']];
+  document.getElementById('filterBar').innerHTML=all.map(([v,l,c])=>`<button class="fb${activeFilter===v?' '+c:''}" onclick="setF('${v}')">${l}</button>`).join('');
+}
+function setF(f){activeFilter=f;renderFilter();renderTable();}
+
+function renderStats(){
+  const wk=ALL_WEEKS[activeWeek];let tot=0,done=0;
+  (wk?.dates||[]).forEach(k=>{const t=DATA[k]||[];tot+=t.length;done+=t.filter(x=>x.chk).length;});
+  const pct=tot?Math.round(done/tot*100):0;
+  document.getElementById('statGrid').innerHTML=`<div class="stat-card"><div class="stat-n">${tot}</div><div class="stat-l">Total Task</div></div><div class="stat-card"><div class="stat-n g">${done}</div><div class="stat-l">Selesai</div></div><div class="stat-card"><div class="stat-n">${tot-done}</div><div class="stat-l">Belum</div></div><div class="stat-card"><div class="stat-n g">${pct}%</div><div class="stat-l">Progress</div></div>`;
+  document.getElementById('progPct').textContent=pct+'%';document.getElementById('progFill').style.width=pct+'%';
+}
+
+function pbadge(pic){const c=pic==='PAK AGUNG'?'pb-pa':pic==='CREATIVE'?'pb-cr':'pb-pr';return`<span class="pb ${c}">${pic}</span>`;}
+
+function renderTable(){
+  const wk=ALL_WEEKS[activeWeek];const td=today();
+  if(!wk){document.getElementById('content').innerHTML='';return;}
+  let html='';
+  wk.dates.forEach(k=>{
+    const d=new Date(k+'T00:00:00');
+    const lib=LIBUR[k];const ro=isRO(k);
+    const isToday=k===td;
+    const allT=DATA[k]||[];
+    const tasks=sortT(allT.filter(t=>activeFilter==='ALL'||t.pic===activeFilter));
+    html+=`<div class="day-block"><div class="day-lbl">${HRI[d.getDay()]}, ${d.getDate()} ${BLN[d.getMonth()+1]} ${d.getFullYear()}${isToday?' <span class="tag-today">HARI INI</span>':''}${ro?' <span class="tag-ro">Histori</span>':''}${lib?` <span class="tag-libur">LIBUR — ${lib}</span>`:''}</div>`;
+    if(lib&&!tasks.length){html+=`<div class="task-list"><div class="empty"><p>— Hari Libur Nasional —</p></div></div>`;html+=`</div>`;return;}
+    if(!tasks.length){
+      const canAdd=!ro&&(role==='admin'||(myPic!=='ALL'));
+      html+=`<div class="task-list"><div class="empty"><p>Belum ada plan.</p>${canAdd?`<button class="add-inline" onclick="openAdd('${k}')">+ Tambah Plan</button>`:''}</div></div>`;
+    }else{
+      html+=`<div class="task-list">`;
+      tasks.forEach(t=>{
+        const canChk=!ro&&(role==='admin'||t.pic===myPic);
+        const canEdit=!ro&&(role==='admin'||t.pic===myPic);
+        // "Semua" view: bisa isi realisasi tapi tidak bisa checklist/edit plan
+        const isAll=myPic==='ALL'&&role!=='admin';
+        const canReal=!ro;
+        const acts=canEdit&&!isAll?`<div style="display:flex;gap:4px"><button class="act-btn" onclick="openEdit('${k}',${t.id},event)">✏️</button><button class="act-btn act-del" onclick="delT('${k}',${t.id},event)">🗑</button></div>`:'';
+        html+=`<div class="task-row${!t.chk?' unchecked':''}">
+          <div class="task-top">
+            <div class="chkbox${t.chk?' on':''}${(!canChk||isAll)?' ro':''}" onclick="${(canChk&&!isAll)?`toggleChk('${k}',${t.id})`:''}" style="${(!canChk||isAll)?'cursor:default':''}"></div>
+            <div class="task-body">
+              <div class="task-time">⏰ ${t.w}</div>
+              <div class="task-plan">${t.p}</div>
+            </div>
+            <div class="task-right">${pbadge(t.pic)}${acts}</div>
+          </div>`;
+        // Realisasi row
+        if(canReal){
+          const rval=t.real||'';
+          const roReal=ro&&!rval;
+          html+=`<div class="real-wrap">
+            <div class="real-label">📝 Realisasi / Catatan</div>
+            <textarea class="real-input" rows="1" id="real_${k}_${t.id}" ${roReal?'readonly placeholder="—"':'placeholder="Isi jika ada perbedaan atau catatan..."'} onchange="saveReal('${k}',${t.id},this.value)">${rval}</textarea>
+          </div>`;
+        }
+        html+=`</div>`;
+      });
+      if(!ro&&(role==='admin'||(myPic!=='ALL'))){
+        html+=`<div class="add-more-row"><button class="add-inline" onclick="openAdd('${k}')">+ Tambah Plan</button></div>`;
+      }
+      html+=`</div>`;
+    }
+    html+=`</div>`;
+  });
+  document.getElementById('content').innerHTML=html||'<div style="padding:2rem;text-align:center;color:rgba(21,18,15,.3)">Belum ada data.</div>';
+}
+
+function renderAll(){renderNav();renderFilter();if(role==='admin')renderStats();renderTable();}
+
+// ─── ACTIONS ──────────────────────────────────────────────
+async function toggleChk(k,id){
+  if(isRO(k))return;
+  const t=(DATA[k]||[]).find(x=>x.id===id);if(!t)return;
+  t.chk=!t.chk;renderAll();await push();
+}
+async function saveReal(k,id,val){
+  const t=(DATA[k]||[]).find(x=>x.id===id);if(!t)return;
+  t.real=val;await push();
+}
+
+function openAdd(date){
+  modalMode='add';editDate=date||today();editId=null;
+  document.getElementById('mTitle').textContent='Tambah Plan';
+  document.getElementById('fDate').value=editDate;
+  document.getElementById('fWaktu').value='';document.getElementById('fPlan').value='';
+  // Semua user bisa pilih PIC — hanya default yang beda
+  document.getElementById('fPicWrap').style.display='block';
+  const defPic=myPic==='ALL'?'CREATIVE':myPic;
+  document.getElementById('fPic').value=defPic;
+  document.getElementById('mTask').style.display='flex';
+}
+function openEdit(k,id,e){
+  e.stopPropagation();if(isRO(k))return;
+  modalMode='edit';editDate=k;editId=id;
+  const t=(DATA[k]||[]).find(x=>x.id===id);if(!t)return;
+  document.getElementById('mTitle').textContent='Edit Plan';
+  document.getElementById('fDate').value=k;document.getElementById('fWaktu').value=t.w;
+  document.getElementById('fPlan').value=t.p;document.getElementById('fPic').value=t.pic;
+  document.getElementById('fPicWrap').style.display='block';
+  document.getElementById('mTask').style.display='flex';
+}
+async function saveTask(){
+  const w=document.getElementById('fWaktu').value.trim();
+  const p=document.getElementById('fPlan').value.trim();
+  const pic=document.getElementById('fPic').value;
+  const date=document.getElementById('fDate').value;
+  if(!w||!p||!date){alert('Waktu dan Plan wajib diisi.');return;}
+  if(isRO(date)){alert('Data histori tidak bisa diubah.');return;}
+  if(modalMode==='add'){
+    if(!DATA[date])DATA[date]=[];
+    const mx=DATA[date].reduce((m,x)=>Math.max(m,x.id),0);
+    DATA[date].push({id:mx+1,w,p,pic,chk:false,real:''});
+  }else{
+    const arr=DATA[editDate]||[];const idx=arr.findIndex(x=>x.id===editId);
+    if(idx!==-1)arr[idx]={...arr[idx],w,p,pic};
+    if(editDate!==date){arr.splice(arr.findIndex(x=>x.id===editId),1);if(!DATA[date])DATA[date]=[];const mx=DATA[date].reduce((m,x)=>Math.max(m,x.id),0);DATA[date].push({id:mx+1,w,p,pic,chk:false,real:''});}
+  }
+  closeM('mTask');renderAll();await push();
+}
+async function delT(k,id,e){
+  e.stopPropagation();if(isRO(k))return;
+  if(!confirm('Hapus plan ini?'))return;
+  DATA[k]=DATA[k].filter(x=>x.id!==id);renderAll();await push();
+}
+
+// ─── CFG ──────────────────────────────────────────────────
+function openCfg(){document.getElementById('mCfg').style.display='flex';}
+function openPwdChange(){closeM('mCfg');document.getElementById('np1').value='';document.getElementById('np2').value='';document.getElementById('npErr').textContent='';document.getElementById('mPwd').style.display='flex';}
+function savePwd(){const p1=document.getElementById('np1').value,p2=document.getElementById('np2').value;if(!p1){document.getElementById('npErr').textContent='Tidak boleh kosong.';return;}if(p1!==p2){document.getElementById('npErr').textContent='Tidak cocok.';return;}localStorage.setItem(PK,p1);closeM('mPwd');alert('Password diubah!');}
+function nukeWeek(){const wk=ALL_WEEKS[activeWeek];if(!wk||!confirm('Hapus semua plan minggu ini?'))return;wk.dates.forEach(k=>{if(!isRO(k))DATA[k]=[];});closeM('mCfg');renderAll();push();}
+
+// ─── MODAL ────────────────────────────────────────────────
+function closeM(id){document.getElementById(id).style.display='none';}
+function bgClose(e,id){if(e.target===document.getElementById(id))closeM(id);}
+window.addEventListener('storage',e=>{if(e.key===LK){try{lLoad();renderAll();}catch(ex){}}});
+
+// ─── INIT ─────────────────────────────────────────────────
+lLoad();
+</script>
+</body>
+</html>
